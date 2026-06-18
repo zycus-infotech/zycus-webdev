@@ -1,0 +1,18 @@
+a {
+    color: #24468E !important;
+    font-weight: 600 !important;
+}
+
+.sw-loading-dots.svelte-1yq6144 > div {
+    background-color: #24468E !important;
+  }
+
+  nuclia-chat {
+    --color-primary-regular: #24468E;
+  }
+
+  @media (min-width: 1023px) {
+    .sw-chat.svelte-1a24b75 .chat-container .entries-container .title-m.svelte-1a24b75 {
+        max-width: calc(var(--max-width-container) - var(--rhythm-12)) !important;
+    }
+}

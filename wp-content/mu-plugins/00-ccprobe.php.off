@@ -1,0 +1,12 @@
+<?php
+add_action('shutdown', function(){
+  if (function_exists('is_admin') && is_admin()) return;
+  $cc = array_filter(headers_list(), function($x){ return stripos($x,'cache')!==false; });
+  $line = "DNCP=".(defined('DONOTCACHEPAGE')?'1':'0')
+    ." LOGGEDIN=".(function_exists('is_user_logged_in') && is_user_logged_in() ? '1':'0')
+    ." status=".http_response_code()
+    ." GET=".json_encode($_GET)
+    ." cookies=".implode(',', array_keys($_COOKIE))
+    ." HEADERS=[".implode(' ; ', $cc)."]\n";
+  @file_put_contents('/tmp/ccprobe.log', $line, FILE_APPEND);
+}, 99999);

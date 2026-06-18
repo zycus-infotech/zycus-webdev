@@ -1,0 +1,1172 @@
+<?php
+/*
+Template Name: P2P Report 2025
+Description: Custom page template for displaying the PEP Trend Report
+*/
+get_header(); // This includes the header.php file
+?>
+
+
+<!-- GA4 (replace G-XXXXXXX with your tracking ID) -->
+
+
+<style>
+:root{
+  --blue-288:#002D72; --blue-293:#003DA5; --blue-639:#0095C8; --teal-3265:#00C7B1;
+  --green:#10b981; --orange:#f59e0b; --red:#ef4444;
+  --bg:#f7f9fc; --text:#0b1220; --muted:#5b6b86; --border:rgba(0,0,0,.08);
+  --shadow:0 14px 40px rgba(0,0,0,.12); --radius:18px; --container:1180px;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html,body{margin:0; padding:0}
+body{font-family:"Open Sans",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+a{color:var(--blue-293);text-decoration:none}
+.container{max-width:var(--container);margin:0 auto;padding:0 20px}
+#new_zycus_header{
+    display:none;
+}
+#mobile-h{
+    display:none;
+}
+.ekit-template-content-footer{
+    display:none;
+}
+/* HERO */
+.hero{background:#fff;padding:40px 0 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;right:0;width:48%;height:100%;background:linear-gradient(135deg,rgba(0,199,177,.03),rgba(0,61,165,.05));z-index:0}
+.hero-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:50px;align-items:start;position:relative;z-index:1}
+
+/* Badges & Trust Signals */
+.badge{display:inline-flex;gap:8px;align-items:center;font-weight:800;font-size:13px;color:var(--blue-293);
+  background:linear-gradient(135deg,rgba(0,199,177,.12),rgba(0,61,165,.12));padding:7px 14px;border-radius:999px;margin-bottom:12px;border:1px solid rgba(0,61,165,.15)}
+.badge-icon{width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,var(--teal-3265),var(--blue-639))}
+
+/* Headlines */
+h1{font-size:clamp(42px,5.5vw,62px);line-height:1.1;margin:.3em 0 .25em;font-weight:900;letter-spacing:-.02em;color:#0a1628}
+.h1-accent{background:linear-gradient(90deg,var(--blue-293),var(--blue-639) 50%,var(--teal-3265));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
+.subhead{font-size:21px;color:#2d4461;line-height:1.5;margin:0 0 20px;font-weight:400}
+.subhead strong{font-weight:700;color:#1a2f4d}
+.comparison-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin: 40px auto 0 auto;
+  max-width: 1100px;
+  padding: 0 20px;
+}
+
+.card {
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.card-red {
+  background: linear-gradient(135deg,#fff5f5,#fef2f2);
+  border: 2px solid rgba(239,68,68,.2);
+  color: #7f1d1d;
+}
+
+.card-green {
+  background: linear-gradient(135deg,rgba(16,185,129,.08),rgba(0,199,177,.08));
+  border: 2px solid rgba(16,185,129,.3);
+  color: #065f46;
+}
+
+.card h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.card ul li {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  font-size: 15px;
+}
+
+
+
+/* Responsive: stack cards on mobile */
+
+/* Trust Line */
+.trust-line{display:flex;align-items:center;gap:16px;margin:18px 0 24px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#1e3a5f}
+.star{color:#f59e0b}
+.checkmark{color:var(--green);font-weight:900}
+
+/* Pain Points */
+.pain-points{background:linear-gradient(135deg,#fff5f5,#fef2f2);border:1px solid rgba(239,68,68,.15);border-radius:14px;padding:18px 20px;margin:24px 0}
+.pain-points h3{font-size:16px;font-weight:800;color:#991b1b;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.pain-list{display:grid;gap:8px;list-style:none}
+.pain-list li{display:flex;align-items:start;gap:10px;color:#7f1d1d;font-size:15px;font-weight:600}
+.pain-list li::before{content:'✗';color:var(--red);font-weight:900;margin-top:2px}
+
+/* Benefits */
+.benefits{display:grid;gap:12px;margin:26px 0}
+.benefit{display:flex;align-items:start;gap:12px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;transition:all .2s}
+.benefit:hover{box-shadow:0 8px 20px rgba(0,61,165,.08);transform:translateX(4px)}
+.benefit-icon{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--green),var(--teal-3265));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;flex-shrink:0;margin-top:2px}
+.benefit-text{flex:1}
+.benefit-text strong{display:block;font-size:16px;font-weight:800;color:#1a2f4d;margin-bottom:2px}
+.benefit-text span{font-size:14px;color:var(--muted)}
+
+/* FORM CARD */
+.card{background:#fff;border:2px solid var(--blue-293);border-radius:var(--radius);box-shadow:0 20px 50px rgba(0,61,165,.15);padding:26px;position:sticky;top:20px}
+.card-header{text-align:center;margin-bottom:20px}
+.card h3{font-size:24px;margin:0 0 8px;font-weight:900;color:#0a1628}
+.card-value{font-size:15px;color:var(--muted);margin:0 0 6px}
+.card-rating{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#1e3a5f;background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(16,185,129,.1));padding:6px 12px;border-radius:999px;margin-top:8px}
+
+/* Form Fields */
+.field{display:grid;gap:7px;margin:16px 0}
+.field label{font-size:13px;font-weight:800;color:#1e3a5f;text-transform:uppercase;letter-spacing:.03em}
+.field label .required{color:var(--red)}
+.input{border:2px solid #e1e8f0;border-radius:12px;padding:13px 16px;font-size:15px;outline:none;transition:all .2s;font-family:inherit;width:100%}
+.input:focus{border-color:var(--blue-639);box-shadow:0 0 0 4px rgba(0,149,200,.12)}
+select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%23003DA5' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+
+/* CTA Buttons */
+.gform_button{appearance:none !important;border:0!important;cursor:pointer!important;font-weight:800!important;border-radius:14px!important;padding:16px 28px!important;transition:all .15s!important;width:100%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;font-family:inherit!important;background: linear-gradient(135deg, var(--blue-293), var(--blue-639))!important;color: #fff!important;box-shadow: 0 12px 28px rgba(0, 61, 165, .3)!important;margin-top: 6px!important;
+
+}
+.btn{appearance:none;border:0;cursor:pointer;font-weight:800;font-size:16px;border-radius:14px;padding:16px 28px;transition:all .15s;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(135deg,var(--blue-293),var(--blue-639));color:#fff;box-shadow:0 12px 28px rgba(0,61,165,.3);margin-top:6px}
+.btn-primary:hover{box-shadow:0 16px 36px rgba(0,61,165,.38);transform:translateY(-2px)}
+.btn-secondary{background:#fff;border:2px solid var(--blue-293);color:var(--blue-293);margin-top:10px}
+.btn-secondary:hover{background:rgba(0,61,165,.04)}
+
+.helper{font-size:12px;color:var(--muted);margin-top:10px;text-align:center;line-height:1.5}
+.helper a{color:var(--blue-293);text-decoration:underline}
+
+/* LOGOS */
+.logostrip{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:24px 0}
+.logos-header{text-align:center;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+.logos{display:flex;gap:42px;align-items:center;justify-content:center;flex-wrap:wrap}
+.logos img{height:32px;max-width:140px;object-fit:contain;filter:grayscale(100%) contrast(.7) opacity(.85);transition:all .3s}
+.logos img:hover{filter:grayscale(0%) contrast(1) opacity(1)}
+
+/* Sections */
+section{padding:70px 0}
+.section-title{font-size:clamp(32px,4vw,44px);font-weight:900;margin:0 0 14px;color:#0a1628}
+.section-sub{color:var(--muted);font-size:18px;max-width:740px;margin-bottom:32px}
+
+/* Stats Grid */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:40px 0}
+.stat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;transition:all .2s}
+.stat:hover{box-shadow:0 12px 30px rgba(0,61,165,.1);transform:translateY(-4px)}
+.stat-number{font-size:42px;font-weight:900;background:linear-gradient(135deg,var(--blue-293),var(--teal-3265));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:6px}
+.stat-label{font-size:15px;color:var(--muted);font-weight:600}
+
+/* Features Grid */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.feature{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px;transition:all .2s}
+.feature:hover{box-shadow:0 12px 30px rgba(0,61,165,.1);transform:translateY(-4px)}
+.feature-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--teal-3265),var(--blue-639));box-shadow:0 8px 20px rgba(0,149,200,.25);margin-bottom:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:900}
+.feature h4{margin:0 0 8px;font-size:19px;font-weight:800;color:#1a2f4d}
+.feature p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+
+/* How It Works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;position:relative}
+.steps::before{content:'';position:absolute;top:30px;left:16.66%;right:16.66%;height:2px;background:linear-gradient(90deg,var(--blue-293),var(--teal-3265));z-index:0}
+.step{position:relative;z-index:1;text-align:center}
+.step-number{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--blue-293),var(--blue-639));color:#fff;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 20px rgba(0,61,165,.25);border:4px solid #fff}
+.step h4{font-size:18px;font-weight:800;margin:0 0 8px;color:#1a2f4d}
+.step p{color:var(--muted);font-size:15px;margin:0}
+
+/* Case Study */
+.case{background:#fff;border:2px solid var(--border);border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:40px}
+.case-content h3{font-size:28px;font-weight:900;margin:0 0 12px;color:#0a1628}
+.case-quote{font-size:18px;font-style:italic;color:#2d4461;margin:16px 0;line-height:1.6;padding-left:20px;border-left:4px solid var(--blue-639)}
+.case-author{font-size:14px;font-weight:700;color:#1e3a5f;margin-top:8px}
+.case-kpis{display:grid;gap:14px;margin-top:20px}
+.kpi{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(0,199,177,.1));border:1px solid rgba(16,185,129,.2);border-radius:12px;padding:14px 18px}
+.kpi-icon{font-size:24px}
+.kpi-text{flex:1}
+.kpi-number{font-size:24px;font-weight:900;color:var(--green);display:block}
+.kpi-label{font-size:13px;color:#065f46;font-weight:600}
+
+/* Comparison Table */
+.comparison{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-top:40px}
+.comparison-header{background:linear-gradient(135deg,var(--blue-293),var(--blue-639));color:#fff;padding:20px 30px;text-align:center}
+.comparison-header h3{font-size:24px;margin:0;font-weight:900}
+.comparison-table{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--border)}
+.comparison-col{padding:24px;border-right:1px solid var(--border)}
+.comparison-col:last-child{border-right:0}
+.comparison-col.highlight{background:linear-gradient(135deg,rgba(0,199,177,.05),rgba(0,61,165,.05))}
+.col-header{font-size:18px;font-weight:800;text-align:center;margin-bottom:20px;color:#1a2f4d}
+.comparison-row{padding:12px 0;border-bottom:1px solid rgba(0,0,0,.04);font-size:15px;color:#2d4461;min-height:50px;display:flex;align-items:center}
+.comparison-row:last-child{border-bottom:0}
+.check{color:var(--green);font-weight:900;font-size:18px}
+.cross{color:var(--red);font-weight:900;font-size:18px}
+
+/* CTA Section (FAQ removed) */
+.cta-section{background:linear-gradient(135deg,var(--blue-293),var(--blue-639));color:#fff;border-radius:20px;padding:60px 40px;text-align:center;margin-top:60px}
+.cta-section h2{font-size:42px;margin:0 0 16px;font-weight:900;color:#fff}
+.cta-section p{font-size:20px;opacity:.95;margin-bottom:32px}
+.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--blue-293);border:0;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.btn-outline-white{background:transparent;border:2px solid #fff;color:#fff}
+.btn-outline-white:hover{background:rgba(255,255,255,.1)}
+
+/* Footer */
+footer{padding:40px 0;color:#4b5a73;border-top:1px solid var(--border);margin-top:60px}
+.foot{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px;color:var(--blue-293)}
+.brand-dot{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,var(--teal-3265),var(--blue-293))}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap}
+.foot-links a{color:#4b5a73;font-size:14px;font-weight:600}
+.foot-links a:hover{color:var(--blue-293)}
+.small{max-width:820px;font-size:12px;color:#6b7a8f;line-height:1.6;margin-top:20px}
+
+/* Floating CTA */
+.float-cta{position:fixed;right:20px;bottom:20px;z-index:999;display:none}
+.float-cta.visible{display:block;animation:slideIn .3s ease}
+@keyframes slideIn{from{transform:translateX(120px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* Mobile Responsive */
+@media (max-width:1024px){
+  .hero-wrap{grid-template-columns:1fr;gap:30px}
+  .card{position:static;margin-top:30px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .features{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .steps::before{display:none}
+  .case{grid-template-columns:1fr}
+  .comparison-table{grid-template-columns:1fr}
+  .comparison-col{border-right:0;border-bottom:1px solid var(--border)}
+  .comparison-col:last-child{border-bottom:0}
+  .foot{flex-direction:column}
+}
+@media (max-width: 768px) {
+  .comparison-cards {
+    grid-template-columns: 1fr;
+  }
+ .card {
+    background: #fff;
+    border: 2px solid var(--blue-293);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 50px rgba(0, 61, 165, .15);
+    padding: 10px;
+    position: sticky;
+    top: 20px;
+}
+}
+@media (max-width:640px){
+  h1{font-size:36px}
+  .stats{grid-template-columns:1fr}
+  .trust-line{flex-direction:column;align-items:flex-start;gap:10px}
+}
+
+/* Calculator Specific Styles */
+.calc-question{animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 20px 50px rgba(0,61,165,.15)}50%{box-shadow:0 20px 50px rgba(0,199,177,.3)}}
+
+/* Slider Styling */
+input[type="range"]{-webkit-appearance:none;appearance:none}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--blue-293),var(--teal-3265));cursor:pointer;box-shadow:0 4px 12px rgba(0,61,165,.3);transition:transform .2s}
+input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.1)}
+input[type="range"]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--blue-293),var(--teal-3265));cursor:pointer;border:0;box-shadow:0 4px 12px rgba(0,61,165,.3);transition:transform .2s}
+input[type="range"]::-moz-range-thumb:hover{transform:scale(1.1)}
+
+/* Print Styles */
+@media print{
+  header,.logostrip,#roiCalculator .calculator-card,#roiCalculator .calculator-header,.float-cta{display:none !important}
+  #resultsSection{display:block !important;page-break-inside:avoid}
+}
+</style>
+
+
+<!-- HEADER WITH LOGO -->
+<div style="background:#fff;border-bottom:1px solid var(--border);padding:20px 0;">
+  <div class="container" style="text-align:center;">
+    <img src="https://media.zycus.com/wp-content/uploads/2025/01/06131731/zycus-ai-logo.webp" alt="Zycus - Deep Value Procurement AI" style="height:50px;">
+  </div>
+</div>
+
+<!-- HERO SECTION -->
+<header class="hero">
+  <div class="container hero-wrap">
+    <!-- LEFT COLUMN: Value Prop -->
+    <div>
+      <div class="badge">
+        <div class="badge-icon"></div>
+        <span>Complete P2P Platform • AI-Powered</span>
+      </div>
+      
+      <h1>Complete P2P Platform with <span class="h1-accent">AP Automation Built In</span></h1>
+      
+      <p class="subhead">
+        Your AP problems start upstream. Stop treating invoice symptoms—Zycus P2P prevents procurement chaos at the source while automating invoice processing downstream. <strong>One platform. Complete control.</strong>
+      </p>
+      
+      <p class="subhead" style="margin-top:8px;">
+        Join 200+ finance teams who transformed both procurement and AP.
+      </p>
+
+      <!-- Trust Signals -->
+      <div class="trust-line">
+        <div class="trust-item">
+          <span class="star">⭐⭐⭐⭐⭐</span>
+          <span>4.6/5 on Gartner Peer Insights (156 reviews)</span>
+        </div>
+      </div>
+    </div>
+
+    
+    <aside class="card" id="leadForm" style="">
+      <div class="card-header">
+        <h3><center>Get the 2025 P2P Trends Report</center></h3>
+       <p class="card-value">Free research from The Hackett Group on P2P automation trends</p>
+        <!--  <div class="card-rating">
+          
+        </div>  -->
+      </div>
+               <?php echo do_shortcode('[gravityform id="274" title="false" description="false" ajax="true" ajax="true"]'); ?>
+       
+
+    </aside>
+  </div>
+</header>
+
+
+
+ 
+<div class="logostrip">
+  <div class="container">
+   
+    <?php echo do_shortcode('[elementor-template id="240191"]'); ?>
+   <!--  <p class="logos-header">Trusted by Leading Organizations</p><br>
+    <div class="logos">
+      <img src="https://media.zycus.com/wp-content/uploads/2025/10/30052521/Spirent.webp" alt="Spirent" height="32">
+      <img src="https://media.zycus.com/wp-content/uploads/2025/11/03101315/New-Project-3.webp" alt="inotiv" height="32">
+      <img src="https://media.zycus.com/wp-content/uploads/2025/11/03101313/New-Project-2.webp" alt="GBT" height="32">
+      <img src="https://media.zycus.com/wp-content/uploads/2025/11/03101316/New-Project-5.webp" alt="Benchmark" height="32">
+      <img src="https://media.zycus.com/wp-content/uploads/2025/11/03101315/New-Project-4.webp" alt="Graebel" height="32">
+      <img src="https://media.zycus.com/wp-content/uploads/2025/10/30052959/Bunge.webp" alt="Bunge Loders Croklaan" height="32">
+    </div> --!>
+  </div>
+</div>
+
+<!-- WHY P2P SECTION (NEW - EDUCATION) -->
+<section style="background:#fff;padding:60px 0">
+  <div class="container">
+    <h2 class="section-title">Why Complete P2P Beats Standalone AP</h2>
+    <p class="section-sub">AP automation alone treats symptoms. P2P prevents problems at the source.</p>
+    
+    <div class="comparison-cards">
+      <div class="card card-red">
+        <h3 style="font-size:22px;font-weight:800;color:#991b1b;margin:0 0 20px;display:flex;align-items:center;gap:10px">
+          <span style="font-size:28px">⚠️</span>
+          The Standalone AP Problem
+        </h3>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:14px">
+          <li style="display:flex;align-items:start;gap:10px;font-size:15px;color:#7f1d1d">
+            <span style="color:#ef4444;font-weight:900;margin-top:2px">✗</span>
+            <span><strong>Can't prevent maverick spend</strong> — Invoices arrive from unapproved vendors with no PO</span>
+          </li>
+          <li style="display:flex;align-items:start;gap:10px;font-size:15px;color:#7f1d1d">
+            <span style="color:#ef4444;font-weight:900;margin-top:2px">✗</span>
+            <span><strong>No upstream control</strong> — Bad procurement decisions create invoice chaos downstream</span>
+          </li>
+          <li style="display:flex;align-items:start;gap:10px;font-size:15px;color:#7f1d1d">
+            <span style="color:#ef4444;font-weight:900;margin-top:2px">✗</span>
+            <span><strong>Matching failures persist</strong> — Garbage PO data in = matching errors out</span>
+          </li>
+          <li style="display:flex;align-items:start;gap:10px;font-size:15px;color:#7f1d1d">
+            <span style="color:#ef4444;font-weight:900;margin-top:2px">✗</span>
+            <span><strong>Zero spend visibility</strong> — Can't connect what you bought to what you paid</span>
+          </li>
+          <li style="display:flex;align-items:start;gap:10px;font-size:15px;color:#7f1d1d">
+            <span style="color:#ef4444;font-weight:900;margin-top:2px">✗</span>
+            <span><strong>Another system to manage</strong> — Doesn't integrate with procurement workflows</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card card-green">
+        <h3 style="font-size:22px;font-weight:800;color:#065f46;margin:0 0 20px;display:flex;align-items:center;gap:10px">
+          <span style="font-size:28px">✓</span>
+          The Complete P2P Solution
+        </h3>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:14px">
+          <li style="display:flex;align-items:start;gap:10px;font-size:15px;color:#065f46">
+            <span style="color:#10b981;font-weight:900;margin-top:2px">✓</span>
+            <span><strong>Control spend at source</strong> — Every purchase approved before vendor engagement</span>
+          </li>
+          <li style="display:flex;align-items:start;gap:10px;font-size:15px;color:#065f46">
+            <span style="color:#10b981;font-weight:900;margin-top:2px">✓</span>
+            <span><strong>Clean data from day one</strong> — Structured POs create perfect invoice matches</span>
+          </li>
+          <li style="display:flex;align-items:start;gap:10px;font-size:15px;color:#065f46">
+            <span style="color:#10b981;font-weight:900;margin-top:2px">✓</span>
+            <span><strong>Prevent problems upstream</strong> — Supplier management stops invoice issues before they start</span>
+          </li>
+          <li style="display:flex;align-items:start;gap:10px;font-size:15px;color:#065f46">
+            <span style="color:#10b981;font-weight:900;margin-top:2px">✓</span>
+            <span><strong>Complete spend visibility</strong> — Track every dollar from request to payment</span>
+          </li>
+          <li style="display:flex;align-items:start;gap:10px;font-size:15px;color:#065f46">
+            <span style="color:#10b981;font-weight:900;margin-top:2px">✓</span>
+            <span><strong>One unified platform</strong> — Procurement + AP working together seamlessly</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px;padding:24px;background:linear-gradient(135deg,rgba(0,61,165,.05),rgba(0,199,177,.05));border-radius:14px">
+      <p style="font-size:18px;font-weight:700;color:#1a2f4d;margin:0">
+        <strong style="color:var(--blue-293)">The Bottom Line:</strong> You can't automate your way out of bad procurement. Fix the root cause with P2P.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS SECTION -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Complete P2P Results, Not Just AP</h2>
+    <p class="section-sub">Real metrics from teams who solved procurement and AP together</p>
+    
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-number">50%</span>
+        <span class="stat-label">Faster Requisition-to-Approval</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">82%</span>
+        <span class="stat-label">Improved User Adoption</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">40%</span>
+        <span class="stat-label">Faster Invoice Processing</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">25%</span>
+        <span class="stat-label">Overall Cost Savings</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="background:#fff;padding:70px 0">
+  <div class="container">
+    <h2 class="section-title">How Complete P2P Works</h2>
+    <p class="section-sub">From purchase request to invoice payment—controlled, automated, visible</p>
+    
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h4>Control Upstream</h4>
+        <p>Employees submit requests through intake. AI routes for approval. Clean POs generated automatically. Only approved vendors.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h4>Automate Invoice Processing</h4>
+        <p>OCR captures invoice data. System auto-matches to PO and receipt (3-way). Routes to correct approver based on your rules.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h4>Pay &amp; Track</h4>
+        <p>One-click approval. Payment syncs to ERP. Complete visibility from requisition to payment. Track every dollar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Complete P2P Platform Capabilities</h2>
+    <p class="section-sub">From purchase request to payment—one unified platform for lean teams who need enterprise control</p>
+    
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">📋</div>
+        <h4>AI-Powered Intake</h4>
+        <p>Merlin AI routes and validates every purchase request. Enforces policies automatically. No maverick spend.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">✓</div>
+        <h4>Smart Procurement</h4>
+        <p>Generate clean POs with approved vendors and pricing. Catalog management. Contract compliance. All automated.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🤝</div>
+        <h4>Supplier Management</h4>
+        <p>Onboard, qualify, and manage suppliers in one place. Performance tracking. Risk monitoring. Clean vendor master data.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🤖</div>
+        <h4>AI Invoice Processing</h4>
+        <p>OCR captures invoice data (99.5% accuracy). Auto 3-way matching. Exception handling. Touchless processing.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🔌</div>
+        <h4>ERP Integration</h4>
+        <p>Native integrations with SAP, Oracle, NetSuite, QuickBooks. Two-way sync. No double entry, ever.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <h4>Complete Visibility</h4>
+        <p>Track every dollar from request to payment. Real-time dashboards. Spend analytics. Audit-ready reporting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section style="background:#fff">
+  <div class="container">
+    <h2 class="section-title">Spirent's Transformation Journey: Streamlining Procurement and AP Functions</h2>
+    
+    <div class="case">
+      <div class="case-content">
+        <h3>Global Leader Achieves 98% User Adoption with Zycus</h3>
+        
+        <blockquote class="case-quote">
+          "From tactical to strategic—procurement now drives financial control, savings, and project budget adherence. With Zycus, we unified our S2P processes across North America, Europe, UK, and APAC."
+        </blockquote>
+        
+        <p class="case-author">— Procurement Leader, Spirent Communications</p>
+        
+        <!-- Video Player Section -->
+       <div data-dyntube-key="nRQwEyAHRkOMwv3KaTAJCg"></div>
+        
+        <a href="https://www.zycus.com/customers/success-story/spirent-procurement-ap-functions-streamlined-with-zycus?utm_source=GA&utm_medium=search-ads&utm_campaign=MOFU_US_MM_Nov%2B2025" class="btn btn-primary" style="width:auto;margin-top:20px">Read Full Case Study →</a>
+      </div>
+
+      <div class="case-kpis">
+        <div class="kpi">
+          <span class="kpi-icon">⚡</span>
+          <div class="kpi-text">
+            <span class="kpi-number">43%</span>
+            <span class="kpi-label">Faster PR-PO Cycles</span>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <span class="kpi-icon">📊</span>
+          <div class="kpi-text">
+            <span class="kpi-number">53%</span>
+            <span class="kpi-label">Invoice Time Cut</span>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <span class="kpi-icon">✓</span>
+          <div class="kpi-text">
+            <span class="kpi-number">98%</span>
+            <span class="kpi-label">User Adoption Rate</span>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <span class="kpi-icon">⭐</span>
+          <div class="kpi-text">
+            <span class="kpi-number">9.2/10</span>
+            <span class="kpi-label">Customer Satisfaction</span>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <span class="kpi-icon">📈</span>
+          <div class="kpi-text">
+            <span class="kpi-number">36%</span>
+            <span class="kpi-label">PR Approval Speed</span>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <span class="kpi-icon">💰</span>
+          <div class="kpi-text">
+            <span class="kpi-number">27%</span>
+            <span class="kpi-label">Cycle Time Drop</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Manual Procurement + AP vs. Complete P2P Platform</h2>
+    <p class="section-sub">See why integrated P2P beats disconnected point solutions</p>
+
+    <div class="comparison">
+      <div class="comparison-header">
+        <h3 style="color:#fff !important;">The Complete P2P Advantage</h3>
+      </div>
+      <div class="comparison-table">
+        <div class="comparison-col">
+          <div class="col-header">Manual/Disconnected Systems</div>
+          <div class="comparison-row">No control over maverick spend</div>
+          <div class="comparison-row">Bad PO data causes AP matching errors</div>
+          <div class="comparison-row">Email chains for requisition approvals</div>
+          <div class="comparison-row">Invoices from unapproved vendors</div>
+          <div class="comparison-row">7-10 days to process invoices</div>
+          <div class="comparison-row">No visibility from request to payment</div>
+          <div class="comparison-row">Supplier issues create invoice chaos</div>
+          <div class="comparison-row">Multiple systems don't talk</div>
+        </div>
+
+        <div class="comparison-col highlight">
+          <div class="col-header">With Zycus P2P Platform</div>
+          <div class="comparison-row"><span class="check">✓</span> Control every purchase at source</div>
+          <div class="comparison-row"><span class="check">✓</span> Clean POs = perfect invoice matching</div>
+          <div class="comparison-row"><span class="check">✓</span> AI-powered intake &amp; routing</div>
+          <div class="comparison-row"><span class="check">✓</span> Only approved vendors &amp; contracts</div>
+          <div class="comparison-row"><span class="check">✓</span> 40% faster invoice processing</div>
+          <div class="comparison-row"><span class="check">✓</span> Complete requisition-to-payment visibility</div>
+          <div class="comparison-row"><span class="check">✓</span> Supplier management prevents issues</div>
+          <div class="comparison-row"><span class="check">✓</span> One unified platform, one login</div>
+        </div>
+
+        <div class="comparison-col">
+          <div class="col-header">Your Results</div>
+          <div class="comparison-row">📋 50% faster requisitions</div>
+          <div class="comparison-row">📈 82% better adoption</div>
+          <div class="comparison-row">⚡ 40% faster AP processing</div>
+          <div class="comparison-row">💰 25% overall cost savings</div>
+          <div class="comparison-row">🔍 100% spend visibility</div>
+          <div class="comparison-row">✓ Audit-ready compliance</div>
+          <div class="comparison-row">🎯 Prevent problems upstream</div>
+          <div class="comparison-row">🚀 One platform, total control</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA SECTION -->
+<section>
+  <div class="container">
+    <div class="cta-section">
+      <h2>Ready to Transform Your Procure-to-Pay Process?</h2>
+      <p>Join 200+ mid-market teams who automated their comprehensive P2P cycle with Zycus</p>
+      <br>
+      <div class="cta-buttons">
+        <a href="#leadForm" class="btn btn-white">
+          <span>Download P2P Trend Report</span>
+          <span>→</span>
+        </a>
+   <!--<a href="#leadForm" class="btn btn-outline-white" target="_blank">
+          <span></span>
+          <span>Get Free ROI Assessment →</span>
+        </a>-->
+      </div>
+
+     
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div style="text-align:center;">
+      <img src="https://media.zycus.com/wp-content/uploads/2025/01/06131731/zycus-ai-logo.webp" alt="Zycus AI" style="height:40px;margin-bottom:16px;">
+      <div class="brand" style="justify-content:center;margin-bottom:20px;">
+        <span>ZYCUS — Deep Value Procurement AI</span>
+      </div>
+    </div>
+    
+    <p class="small" style="text-align:center;margin:auto;">
+      G2 and other third-party ratings represent the opinions of individual end users based on their own experiences. Zycus does not endorse any specific vendor or product. Testimonials are from real customers but individual results may vary.
+    </p>
+    
+    <p style="text-align:center;font-size:13px;color:#6b7a8f;margin-top:16px;">
+      Copyright 2025 Zycus Inc. All Rights Reserved.
+    </p>
+  </div>
+</footer>
+
+<!-- FLOATING CTA (Shows on Scroll) 
+<div class="float-cta" id="floatCTA">
+  <a href="#leadForm" class="btn btn-primary">Download P2P Trend Report →</a>
+</div> -->
+
+<!-- JAVASCRIPT -->
+<script>
+// ============================================
+// 1. UTM PARAMETER CAPTURE
+// ============================================
+(function captureUTMs() {
+  const params = new URLSearchParams(window.location.search);
+  const utmFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  
+  utmFields.forEach(field => {
+    const input = document.getElementById(field);
+    if (input && params.get(field)) {
+      input.value = params.get(field);
+    }
+  });
+
+  // Capture page URL
+  const pageUrlInput = document.getElementById('page_url');
+  if (pageUrlInput) {
+    pageUrlInput.value = window.location.href;
+  }
+})();
+
+// ============================================
+// 2. FORM VALIDATION & SUBMISSION
+// ============================================
+const form = document.getElementById('apForm');
+const emailInput = document.getElementById('email');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  // Validate email is business email (not personal)
+  const email = emailInput.value.toLowerCase();
+  const personalDomains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'aol.com'];
+  const domain = email.split('@')[1];
+  
+  if (personalDomains.includes(domain)) {
+    alert('Please use your work email address (not Gmail, Yahoo, etc.)');
+    emailInput.focus();
+    return;
+  }
+
+  // Track form submission
+  if (window.gtag) {
+    gtag('event', 'generate_lead', {
+      'form_type': 'ap_automation_roi',
+      'company_size': document.getElementById('company_size').value,
+      'invoice_volume': document.getElementById('invoice_volume').value
+    });
+  }
+
+  // Show ROI Calculator
+  document.getElementById('roiCalculator').style.display = 'block';
+  document.getElementById('roiCalculator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  
+  // In production, also submit form data to your backend:
+  // form.submit();
+});
+
+// ROI Calculator CTA Button
+const roiCTA = document.getElementById('roiCalculatorCTA');
+roiCTA.addEventListener('click', function() {
+  // Scroll to form
+  document.getElementById('leadForm').scrollIntoView({ behavior: 'smooth' });
+  
+  // Highlight form briefly
+  const formCard = document.getElementById('leadForm');
+  formCard.style.animation = 'pulse 0.5s ease';
+  setTimeout(() => formCard.style.animation = '', 500);
+  
+  // Track click
+  if (window.gtag) {
+    gtag('event', 'roi_calculator_cta_click', {
+      'location': 'secondary_form_cta'
+    });
+  }
+});
+
+// ============================================
+// ROI CALCULATOR LOGIC
+// ============================================
+let currentQuestion = 1;
+const totalQuestions = 5;
+
+// Slider value updates
+document.getElementById('poSlider').addEventListener('input', function(e) {
+  document.getElementById('poValue').textContent = e.target.value;
+});
+
+document.getElementById('invoiceSlider').addEventListener('input', function(e) {
+  document.getElementById('invoiceValue').textContent = e.target.value;
+});
+
+document.getElementById('manualSlider').addEventListener('input', function(e) {
+  document.getElementById('manualValue').textContent = e.target.value;
+});
+
+// Navigation buttons
+document.getElementById('nextBtn').addEventListener('click', function() {
+  if (currentQuestion < totalQuestions) {
+    document.getElementById('q' + currentQuestion).style.display = 'none';
+    currentQuestion++;
+    document.getElementById('q' + currentQuestion).style.display = 'block';
+    document.getElementById('q' + currentQuestion).classList.add('active');
+    
+    // Update progress
+    const progress = (currentQuestion / totalQuestions) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+    document.getElementById('progressPercent').textContent = progress + '%';
+    document.getElementById('currentStep').textContent = currentQuestion;
+    
+    // Show/hide buttons
+    document.getElementById('prevBtn').style.display = 'flex';
+    if (currentQuestion === totalQuestions) {
+      document.getElementById('nextBtn').style.display = 'none';
+      document.getElementById('calculateBtn').style.display = 'flex';
+    }
+  }
+});
+
+document.getElementById('prevBtn').addEventListener('click', function() {
+  if (currentQuestion > 1) {
+    document.getElementById('q' + currentQuestion).style.display = 'none';
+    currentQuestion--;
+    document.getElementById('q' + currentQuestion).style.display = 'block';
+    
+    // Update progress
+    const progress = (currentQuestion / totalQuestions) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+    document.getElementById('progressPercent').textContent = progress + '%';
+    document.getElementById('currentStep').textContent = currentQuestion;
+    
+    // Show/hide buttons
+    if (currentQuestion === 1) {
+      document.getElementById('prevBtn').style.display = 'none';
+    }
+    document.getElementById('nextBtn').style.display = 'flex';
+    document.getElementById('calculateBtn').style.display = 'none';
+  }
+});
+
+// Calculate button
+document.getElementById('calculateBtn').addEventListener('click', function() {
+  calculateROI();
+});
+
+function calculateROI() {
+  // Get inputs
+  const posPerMonth = parseInt(document.getElementById('poSlider').value);
+  const invoicesPerMonth = parseInt(document.getElementById('invoiceSlider').value);
+  const teamSize = parseInt(document.getElementById('teamSize').value);
+  const approvalDays = parseFloat(document.getElementById('approvalTime').value);
+  const manualPercent = parseInt(document.getElementById('manualSlider').value) / 100;
+  
+  // Calculate annual volumes
+  const posPerYear = posPerMonth * 12;
+  const invoicesPerYear = invoicesPerMonth * 12;
+  
+  // Cost calculations based on benchmarks
+  // Adjust unit costs based on volume (higher volume = some existing efficiency)
+  let manualPoCost, automatedPoCost, manualInvoiceCost, automatedInvoiceCost;
+  
+  if (posPerMonth < 100) {
+    manualPoCost = 120; automatedPoCost = 35;
+  } else if (posPerMonth < 300) {
+    manualPoCost = 100; automatedPoCost = 30;
+  } else {
+    manualPoCost = 85; automatedPoCost = 28;
+  }
+  
+  if (invoicesPerMonth < 200) {
+    manualInvoiceCost = 22; automatedInvoiceCost = 6;
+  } else if (invoicesPerMonth < 500) {
+    manualInvoiceCost = 18; automatedInvoiceCost = 5;
+  } else {
+    manualInvoiceCost = 15; automatedInvoiceCost = 4;
+  }
+  
+  // Apply manual % weighting (only savings on manual portion)
+  const poProcessSavings = posPerYear * manualPercent * (manualPoCost - automatedPoCost);
+  const invoiceProcessSavings = invoicesPerYear * manualPercent * (manualInvoiceCost - automatedInvoiceCost);
+  
+  // Time savings calculations
+  const manualMinutesPerPo = 25;
+  const automatedMinutesPerPo = 8;
+  const manualMinutesPerInvoice = 18;
+  const automatedMinutesPerInvoice = 5;
+  
+  const poTimeSavedHours = (posPerYear * manualPercent * (manualMinutesPerPo - automatedMinutesPerPo)) / 60;
+  const invoiceTimeSavedHours = (invoicesPerYear * manualPercent * (manualMinutesPerInvoice - automatedMinutesPerInvoice)) / 60;
+  const totalTimeSavedHours = Math.round(poTimeSavedHours + invoiceTimeSavedHours);
+  
+  // Labor cost savings (redeployable capacity)
+  const hourlyRate = 55; // Mid-market average
+  const laborSavings = totalTimeSavedHours * hourlyRate;
+  
+  // Early payment discount capture (conservative)
+  const avgInvoiceValue = 2500;
+  const totalSpend = invoicesPerYear * avgInvoiceValue;
+  const earlyPaymentSavings = totalSpend * 0.015 * 0.3; // 1.5% discount on 30% of invoices
+  
+  // Error reduction savings
+  const manualErrorRate = 0.10;
+  const automatedErrorRate = 0.02;
+  const errorReductionRate = manualErrorRate - automatedErrorRate;
+  const costPerError = 50;
+  const errorSavings = (posPerYear + invoicesPerYear) * manualPercent * errorReductionRate * costPerError;
+  
+  // Total savings
+  const totalSavings = Math.round(poProcessSavings + invoiceProcessSavings + laborSavings + earlyPaymentSavings + errorSavings);
+  
+  // ROI timeline (assuming $50K implementation cost for mid-market)
+  const implementationCost = 50000;
+  const monthsToROI = Math.ceil((implementationCost / (totalSavings / 12)));
+  
+  // Display results
+  document.getElementById('costSavings').textContent = '$' + totalSavings.toLocaleString();
+  document.getElementById('timeSavings').textContent = totalTimeSavedHours.toLocaleString() + ' hours';
+  document.getElementById('roiTimeline').textContent = monthsToROI + ' months';
+  
+  // Breakdown
+  const breakdown = [
+    {icon: '💰', label: 'PO Process Cost Reduction', value: Math.round(poProcessSavings)},
+    {icon: '📄', label: 'Invoice Process Cost Reduction', value: Math.round(invoiceProcessSavings)},
+    {icon: '⏰', label: 'Labor Cost Savings (Redeployable Time)', value: Math.round(laborSavings)},
+    {icon: '🎯', label: 'Early Payment Discount Capture', value: Math.round(earlyPaymentSavings)},
+    {icon: '✓', label: 'Error Reduction Savings', value: Math.round(errorSavings)}
+  ];
+  
+  const breakdownHTML = breakdown.map(item => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;background:linear-gradient(135deg,rgba(0,61,165,.02),rgba(0,199,177,.02));border:1px solid var(--border);border-radius:12px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:24px">${item.icon}</span>
+        <span style="font-weight:700;color:#1e3a5f">${item.label}</span>
+      </div>
+      <span style="font-size:20px;font-weight:900;color:var(--green)">$${item.value.toLocaleString()}</span>
+    </div>
+  `).join('');
+  
+  document.getElementById('savingsBreakdown').innerHTML = breakdownHTML;
+  
+  // Show results, hide calculator
+  document.getElementById('resultsSection').style.display = 'block';
+  document.querySelector('.calculator-card').style.display = 'none';
+  document.querySelector('.calculator-header').style.display = 'none';
+  
+  // Scroll to results
+  document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  
+  // Track calculation
+  if (window.gtag) {
+    gtag('event', 'roi_calculated', {
+      'total_savings': totalSavings,
+      'time_saved_hours': totalTimeSavedHours,
+      'pos_per_month': posPerMonth,
+      'invoices_per_month': invoicesPerMonth
+    });
+  }
+}
+
+// ============================================
+// 3. FLOATING CTA (Show on Scroll)
+// ============================================
+const floatCTA = document.getElementById('floatCTA');
+const heroForm = document.getElementById('leadForm');
+
+window.addEventListener('scroll', function() {
+  const formRect = heroForm.getBoundingClientRect();
+  const formIsVisible = formRect.top < window.innerHeight && formRect.bottom > 0;
+  
+  if (!formIsVisible && window.scrollY > 800) {
+    floatCTA.classList.add('visible');
+  } else {
+    floatCTA.classList.remove('visible');
+  }
+});
+
+// ============================================
+// 4. SMOOTH SCROLL FOR ANCHOR LINKS
+// ============================================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ============================================
+// 5. TRACK CTA CLICKS
+// ============================================
+document.querySelectorAll('a[href="#leadForm"], button').forEach(cta => {
+  cta.addEventListener('click', function() {
+    const ctaText = this.textContent.trim();
+    if (window.gtag) {
+      gtag('event', 'cta_click', {
+        'cta_text': ctaText,
+        'cta_location': this.closest('section')?.className || 'unknown'
+      });
+    }
+  });
+});
+
+// ============================================
+// 6. FORM FIELD TRACKING (Optional)
+// ============================================
+['company_size', 'invoice_volume'].forEach(fieldId => {
+  const field = document.getElementById(fieldId);
+  if (field) {
+    field.addEventListener('change', function() {
+      if (window.gtag) {
+        gtag('event', 'form_field_completed', {
+          'field_name': fieldId,
+          'field_value': this.value
+        });
+      }
+    });
+  }
+});
+
+// ============================================
+// 7. PAGE VIEW TRACKING
+// ============================================
+if (window.gtag) {
+  gtag('event', 'page_view', {
+    'page_title': document.title,
+    'page_location': window.location.href
+  });
+}
+jQuery(document).on('gform_confirmation_loaded', function(event, formId){
+    if(formId == 274){ // Replace with your form ID
+        document.getElementById('roiCalculator').style.display = 'block';
+        document.getElementById('roiCalculator').scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'start' 
+        });
+    }
+});
+
+</script>
+<script>
+/*jQuery(document).ready(function($){
+   
+
+    // Listen for Gravity Forms confirmation
+    $(document).on('gform_confirmation_loaded', function(event, formId){
+       
+
+        if(formId == 274){ // Replace with your form ID
+            console.log("Your form 274 has been submitted! Showing ROI section.");
+            $('#roiCalculator').fadeIn(); // Show the hidden section
+        }
+    });
+});*/
+
+jQuery(document).ready(function($){
+
+    // Listen for Gravity Forms confirmation
+    $(document).on('gform_confirmation_loaded', function(event, formId){
+
+        if(formId == 274){ // Replace with your form ID
+            //console.log("Your form 274 has been submitted! Showing ROI section.");
+
+            // Show your hidden section
+            $('#roiCalculator').fadeIn();
+
+            // Add ?viewPDF=true to URL if not already present
+            const currentUrl = window.location.href;
+
+            if (!currentUrl.includes('viewPDF=true')) {
+                const hasQuery = currentUrl.includes('?');
+                const separator = hasQuery ? '&' : '?';
+                const newUrl = currentUrl + separator + 'viewPDF=true';
+
+                // Update URL without reloading the page
+                window.history.replaceState(null, '', newUrl);
+
+                //console.log("URL updated to include ?viewPDF=true");
+            }
+        }
+    });
+});
+
+
+document.addEventListener("DOMContentLoaded", function() {
+    const pdfUrl = "https://www.zycus.com/knowledge-hub/view-kh/research-report/2025-purchase-to-pay-trends-hackett-group?utm_source=GA&utm_medium=search-ads&utm_campaign=MOFU_US_MM_Nov%2B2025";
+    const roiBtn = document.getElementById("roiCalculatorCTA");
+
+    if (!roiBtn) return;
+
+    roiBtn.addEventListener("click", function() {
+        const params = new URLSearchParams(window.location.search);
+        const viewPDF = params.get("viewPDF") === "true";
+
+        if (viewPDF) {
+            // Open PDF in a new tab
+            window.open(pdfUrl, "_blank");
+        } else {
+            // Scroll to leadForm section
+            const form = document.getElementById("leadForm");
+            if (form) {
+                form.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    });
+});
+
+
+
+document.addEventListener("DOMContentLoaded", function() {
+    const pdfUrl = "https://www.zycus.com/knowledge-hub/view-kh/research-report/2025-purchase-to-pay-trends-hackett-group?utm_source=GA&utm_medium=search-ads&utm_campaign=MOFU_US_MM_Nov%2B2025";
+    const floatBtn = document.getElementById("floatCTA");
+
+    if (!floatBtn) return;
+
+    floatBtn.addEventListener("click", function() {
+        const params = new URLSearchParams(window.location.search);
+        const viewPDF = params.get("viewPDF") === "true";
+
+        if (viewPDF) {
+            // Open PDF in a new tab
+            window.open(pdfUrl, "_blank");
+        } else {
+            // Scroll to leadForm section
+            const form = document.getElementById("leadForm");
+            if (form) {
+                form.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    });
+});
+
+
+
+
+
+
+</script>
+
+<?php echo do_shortcode('[elementor-template id="241713"]'); ?>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const button = document.querySelector("#scroll-button");
+  if (!button) return;
+
+  window.addEventListener("scroll", function() {
+    if (window.scrollY > 900) {
+      button.classList.add("visible");
+    } else {
+      button.classList.remove("visible");
+    }
+  });
+});
+</script>
+
+
+<?php
+get_footer(); // This includes the footer.php file
+?>

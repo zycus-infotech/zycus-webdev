@@ -1,0 +1,10 @@
+<?php
+# freshz: prefix CPT custom permalinks (astra-child post_type_link filters emit domain-root URLs)
+# with /freshz so subdirectory navigation stays in freshz. Reversible: delete at production cutover.
+add_filter('post_type_link', function($url, $post){
+  if (!is_string($url)) return $url;
+  if (strpos($url,'//dev.zycus.com/')!==false && strpos($url,'//dev.zycus.com/freshz')===false){
+    $url = str_replace('//dev.zycus.com/','//dev.zycus.com/freshz/',$url);
+  }
+  return $url;
+}, 100000, 2);

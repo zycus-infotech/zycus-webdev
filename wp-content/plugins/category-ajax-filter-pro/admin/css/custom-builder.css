@@ -1,0 +1,18 @@
+body.post-new-php.post-type-caf_posts #wpbody-content #screen-meta-links,
+body.post-new-php.post-type-caf_posts #wpbody-content .wrap,
+body.post-php.post-type-caf_posts #wpbody-content #screen-meta-links,
+body.post-php.post-type-caf_posts #wpbody-content .wrap{
+    display: block;
+}
+body.caf_posts_page_caf_custom_filter_layouts #wpbody-content,
+body.caf_posts_page_caf_custom_post_layouts #wpbody-content,
+body.caf_posts_page_caf_addons #wpbody-content,
+body.caf_posts_page_category-ajax-filter-pro #wpbody-content{
+    display: block;
+}
+body.post-type-caf_posts #wpbody-content #screen-meta-links,body.post-type-caf_posts #wpbody-content .wrap{
+    display: none;
+}
+body.post-type-caf_posts #wpcontent{
+background-color:#ffffff;
+} 

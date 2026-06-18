@@ -1,0 +1,29 @@
+<?php
+/**
+ * devwp-delay-dyntube - delay ONLY the inline dyntube injector until interaction/5s.
+ * Revert: delete this file + devwp-cache-purge.
+ */
+if (!defined('ABSPATH')) exit;
+add_action('template_redirect', function () {
+    if (is_admin() || is_feed() || is_embed()) return;
+    ob_start(function ($html) {
+        if (!$html || stripos($html, 'dyntube') === false) return $html;
+        $n = 0;
+        $html = preg_replace_callback(
+            '#<script\b([^>]*)>((?:(?!</script>)[\s\S])*?dyntube(?:(?!</script>)[\s\S])*?)</script>#i',
+            function ($m) use (&$n) {
+                if (stripos($m[1], 'application/ld+json') !== false) return $m[0];
+                if (stripos($m[1], 'text/dl-lazy') !== false) return $m[0];
+                $n++;
+                $attrs = preg_replace('#\btype\s*=\s*([\x27"]).*?\1#i', '', $m[1]);
+                $attrs = preg_replace('#\bsrc\s*=#i', 'data-dl-src=', $attrs);
+                $body  = str_replace('</script>', '<\/script>', $m[2]);
+                return '<script type="text/dl-lazy"' . $attrs . '>' . $body . '</script>';
+            }, $html);
+        if ($n) {
+            $loader = '<script id="devwp-dl-loader">(function(){var d=0,ev=["mousemove","keydown","touchstart","wheel","scroll","click"];function go(){if(d)return;d=1;ev.forEach(function(x){window.removeEventListener(x,go,{passive:true})});document.querySelectorAll(\'script[type="text/dl-lazy"]\').forEach(function(o){var s=document.createElement("script");for(var i=0;i<o.attributes.length;i++){var a=o.attributes[i],n=a.name;if(n==="type")continue;if(n==="data-dl-src")n="src";try{s.setAttribute(n,a.value)}catch(_){}}s.async=false;if(o.textContent)s.text=o.textContent;o.parentNode.replaceChild(s,o)})}setTimeout(go,5000);ev.forEach(function(x){window.addEventListener(x,go,{passive:true})})})();</script>';
+            $html = preg_replace('#</body>#i', $loader . '</body>', $html, 1);
+        }
+        return $html;
+    });
+}, 1);

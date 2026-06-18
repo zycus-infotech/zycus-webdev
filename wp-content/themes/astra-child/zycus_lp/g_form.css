@@ -1,0 +1,318 @@
+/* ================================================================
+   Zycus Landing — Gravity Forms Override
+   ----------------------------------------------------------------
+   Brand-locked styling for Gravity Forms used on Zycus landing
+   pages. Scoped to a wrapper class — does NOT touch other GF
+   forms on the site.
+
+   HOW TO APPLY
+   ------------
+   Add the class "zycus-form" to a wrapping element around the
+   Gravity Form. Options:
+
+   A) Wrap the [gravityform] shortcode in your page template:
+        <div class="zycus-form">
+            <?php echo do_shortcode('[gravityform id="457" ajax="true"]'); ?>
+        </div>
+
+   B) Add it via the GF "CSS Class Name" field
+      (Form Settings → Form Layout → CSS Class Name):
+        zycus-form
+      This adds the class to .gform_wrapper directly — the styles
+      below work for both wrapping patterns.
+
+   Palette:
+     #003DA5  brand
+     #EDF1F9  brand-light (input borders)
+     #2d2d2d  ink (text)
+
+   Fonts:
+     Helvetica  (form headings/validation summary)
+     Inter      (everything else)
+
+   Borders: inputs 8px radius · button 30px radius (brand rule)
+   ================================================================ */
+
+/* --- Wrapper ---------------------------------------------------- */
+.zycus-form,
+.zycus-form .gform_wrapper {
+    font-family: 'Inter', sans-serif;
+    color: #2d2d2d;
+}
+
+.zycus-form * {
+    box-sizing: border-box;
+}
+
+/* --- Required-fields legend (top) ------------------------------- */
+.zycus-form .gform_heading {
+    margin-bottom: 12px;
+}
+
+.zycus-form .gform_required_legend {
+    font-size: 11px;
+    color: rgba(45, 45, 45, 0.55);
+    margin: 0 0 4px 0;
+    font-weight: 400;
+}
+
+.zycus-form .gfield_required,
+.zycus-form .gfield_required_custom {
+    color: #003DA5;
+    font-weight: 500;
+}
+
+/* --- Field grid (responsive two-column for half-width fields) --- */
+.zycus-form .gform_fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.zycus-form .gfield--width-full {
+    grid-column: 1 / -1;
+}
+
+.zycus-form .gfield--width-half {
+    grid-column: span 1;
+}
+
+/* --- Hide labels (placeholder-driven design) -------------------- */
+.zycus-form .gfield_label,
+.zycus-form .hidden_label .gfield_label {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* --- Hide honeypot + hidden fields ------------------------------ */
+.zycus-form .gform_validation_container,
+.zycus-form .gfield--type-honeypot,
+.zycus-form .gfield--type-hidden,
+.zycus-form .gform_hidden {
+    display: none !important;
+}
+
+/* --- Input fields ---------------------------------------------- */
+.zycus-form .ginput_container input[type="text"],
+.zycus-form .ginput_container input[type="email"],
+.zycus-form .ginput_container input[type="tel"],
+.zycus-form .ginput_container input[type="url"],
+.zycus-form .ginput_container input[type="number"],
+.zycus-form .ginput_container textarea,
+.zycus-form .ginput_container select,
+.zycus-form .ginput_container_text input,
+.zycus-form .ginput_container_email input {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #2d2d2d;
+    background-color: #ffffff;
+    border: 1px solid #EDF1F9;
+    border-radius: 8px;
+    outline: none;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.zycus-form .ginput_container textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.zycus-form .ginput_container input::placeholder,
+.zycus-form .ginput_container textarea::placeholder {
+    color: rgba(45, 45, 45, 0.4);
+    opacity: 1;
+}
+
+.zycus-form .ginput_container input:hover,
+.zycus-form .ginput_container textarea:hover,
+.zycus-form .ginput_container select:hover {
+    border-color: rgba(0, 61, 165, 0.3);
+}
+
+.zycus-form .ginput_container input:focus,
+.zycus-form .ginput_container textarea:focus,
+.zycus-form .ginput_container select:focus {
+    border-color: #003DA5;
+    box-shadow: 0 0 0 3px rgba(0, 61, 165, 0.15);
+}
+
+/* Autofill: keep our background and text color, kill Chrome's yellow */
+.zycus-form .ginput_container input:-webkit-autofill,
+.zycus-form .ginput_container input:-webkit-autofill:hover,
+.zycus-form .ginput_container input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #2d2d2d;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* --- Field spacing --------------------------------------------- */
+.zycus-form .gfield {
+    margin: 0;
+}
+
+/* --- Validation: invalid state --------------------------------- */
+.zycus-form .gfield_error input,
+.zycus-form .gfield_error textarea,
+.zycus-form .gfield_error select,
+.zycus-form .ginput_container input[aria-invalid="true"]:not(:placeholder-shown) {
+    border-color: #B91C1C;
+    background-color: #ffffff;
+}
+
+.zycus-form .gfield_error input:focus,
+.zycus-form .gfield_error textarea:focus,
+.zycus-form .gfield_error select:focus {
+    border-color: #B91C1C;
+    box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+}
+
+.zycus-form .gfield_validation_message,
+.zycus-form .validation_message,
+.zycus-form .gfield_description.validation_message {
+    font-size: 12px;
+    font-weight: 500;
+    color: #B91C1C;
+    margin-top: 6px;
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+/* Top-of-form validation summary */
+.zycus-form .gform_validation_errors {
+    background-color: rgba(185, 28, 28, 0.06);
+    border: 1px solid rgba(185, 28, 28, 0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    color: #B91C1C;
+    font-size: 13px;
+}
+
+.zycus-form .gform_validation_errors h2 {
+    font-family: 'Helvetica', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #B91C1C;
+    margin: 0 0 4px 0;
+}
+
+/* --- Field description (non-error) ----------------------------- */
+.zycus-form .gfield_description {
+    font-size: 12px;
+    color: rgba(45, 45, 45, 0.55);
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+/* --- Footer + submit button ------------------------------------ */
+.zycus-form .gform_footer {
+    margin-top: 16px;
+    padding: 0;
+}
+
+.zycus-form .gform_button,
+.zycus-form input[type="submit"].gform_button,
+.zycus-form button[type="submit"].gform_button {
+    width: 100%;
+    display: block;
+    padding: 16px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    color: #ffffff;
+    background-color: #003DA5;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    -webkit-appearance: none;
+    appearance: none;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.zycus-form .gform_button:hover,
+.zycus-form input[type="submit"].gform_button:hover,
+.zycus-form button[type="submit"].gform_button:hover {
+    background-color: #002F82;
+}
+
+.zycus-form .gform_button:focus,
+.zycus-form input[type="submit"].gform_button:focus,
+.zycus-form button[type="submit"].gform_button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 61, 165, 0.3);
+}
+
+.zycus-form .gform_button:active,
+.zycus-form input[type="submit"].gform_button:active {
+    transform: translateY(1px);
+}
+
+.zycus-form .gform_button[disabled],
+.zycus-form input[type="submit"].gform_button[disabled],
+.zycus-form button[type="submit"].gform_button[disabled] {
+    background-color: rgba(0, 61, 165, 0.5);
+    cursor: not-allowed;
+}
+
+/* --- AJAX submission spinner ----------------------------------- */
+.zycus-form .gform_ajax_spinner,
+.zycus-form .gform-loader {
+    margin-left: 12px;
+    vertical-align: middle;
+}
+
+/* --- Post-submit confirmation message -------------------------- */
+.zycus-form [class*="gform_confirmation_wrapper"],
+.zycus-form [id*="gform_confirmation_wrapper"] {
+    padding: 24px;
+    background-color: #EDF1F9;
+    border: 1px solid rgba(0, 61, 165, 0.15);
+    border-radius: 12px;
+    color: #2d2d2d;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.zycus-form [class*="gform_confirmation_message"],
+.zycus-form [id*="gform_confirmation_message"] {
+    color: #2d2d2d;
+    font-size: 14px;
+}
+
+/* --- Mobile ---------------------------------------------------- */
+@media (max-width: 480px) {
+    .zycus-form .gform_fields {
+        grid-template-columns: 1fr;
+    }
+    .zycus-form .gfield--width-half {
+        grid-column: 1 / -1;
+    }
+    .zycus-form .ginput_container input[type="text"],
+    .zycus-form .ginput_container input[type="email"],
+    .zycus-form .ginput_container input[type="tel"],
+    .zycus-form .ginput_container textarea,
+    .zycus-form .ginput_container select {
+        font-size: 16px;   /* prevent iOS auto-zoom on focus */
+        padding: 12px 14px;
+    }
+}

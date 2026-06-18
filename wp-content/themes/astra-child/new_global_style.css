@@ -1,0 +1,937 @@
+/*Button Glogal Style*/
+/*.page-id-205015 #mobile-h{*/
+/*    display: none;*/
+/*}*/
+/*.page-id-205015 #new_zycus_header{*/
+/*    display: none;*/
+/*}*/
+.inpara{
+    min-height: 130px;
+}
+/*  New mega menu and header */
+.ast-sticky-header-shrink .ast-primary-header-bar.ast-header-sticked,.ast-sticky-header-shrink .ast-primary-header-bar.ast-header-sticked .site-primary-header-wrap,.ast-header-sticked .ast-primary-header-bar .site-primary-header-wrap,.ast-sticky-header-shrink .ast-mobile-header-wrap .ast-primary-header-bar.ast-header-sticked,.ast-sticky-header-shrink .ast-mobile-header-wrap .ast-stick-primary-below-wrapper.ast-header-sticked .ast-below-header ,.ast-sticky-header-shrink .ast-stick-primary-below-wrapper.ast-header-sticked .ast-primary-header-bar .site-primary-header-wrap {
+    min-height: 70px !important;
+}
+.ast-search-box.full-screen .ast-live-search-results {
+    background: transparent;
+    box-shadow: none;
+    max-height: 200px;
+    border: none;
+    padding: 5px;
+}
+.ast-search-box.full-screen .ast-search-wrapper .search-field {
+    font-size: 15px !important;
+    padding-left: 20px;
+    line-height: 1.7;
+    width: 92%;
+    color: #000 !important;
+    vertical-align: middle;
+}
+.ast-search-icon {
+    z-index: 4;
+    position: relative;
+    line-height: normal;
+    margin-top: 14px;
+}
+.ast-search-box.full-screen .ast-search-wrapper
+ {
+    top: 28%!important;
+}
+.ast-search-box.full-screen {
+    position: fixed;
+    
+    top: 58px !important;
+    left: 0;
+    z-index: 999;
+    height: 70% !important;
+}
+.ast-search-box.ast-full-search-style--light .search-form fieldset {
+    border-color: #080808;
+    border: 1px solid #0135b0 !important;
+    padding: 10px!important;
+    border-radius: 30px;
+    color: #0135b0;
+}
+.mega-login-icon {
+    display: block;
+    width: 20px;
+    margin-top: 6px;
+}
+.mega-lang-dropdown-sec {
+    background-color: #fff;
+    padding: 12px 32px;
+    border-radius: 24px;
+    min-width: 200px;
+    height: 200px;
+    box-shadow: 0px 0px 25px rgba(0,0,0,0.08);
+    position: absolute;
+    top: 80px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s all;
+}
+
+.mega-lang-dropdown-sec ul {
+    margin: 0;
+}
+
+.mega-lang-dropdown-sec ul li {
+    list-style: none;
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    padding: 13px 16px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+    color: #404040;
+    text-align: center;
+}
+
+.mega-lang-dropdown-sec ul li:hover {
+    background-color: #EDF1F9;
+    color: #003DA5;
+    font-weight: 500;
+}
+.vidholder {
+    overflow: hidden !important;
+    border-radius: 27px;
+    width: 100%;
+    border: 2px solid #02faf4;
+}
+.mega-menu-lang-i:hover .mega-lang-dropdown-sec {
+    opacity: 1;
+    visibility: visible;
+}
+.mega-menu-lang-i {
+    width: 20px;
+    margin-top: 6px;
+}
+
+
+ 
+/* End new megamenu and header */
+/* solution banner spacing */
+.page-id-184972 .breadcrumb_box{
+    padding-top:70px !important;
+}
+.hm-mainhero{
+    margin-bottom: 60px !important;
+}
+#B_CTA_wrapper.elementor-element:before {
+        background-image: none !important;
+    }
+
+#B_CTA_wrapper{
+    background-color: #003DA5;
+    background-image: url(/wp-content/uploads/2025/10/Form_Banner-1.webp)!important;
+    background-size: cover;
+}
+#hsec1{
+   font-weight: 500 !important; 
+}
+.single-solutions .smz_dark_button .elementor-button{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 8px 12px 8px 12px !important;
+    }
+.single-solutions .smz_dark_button .elementor-button:hover{
+    background-color: #0036B0 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 8px 12px 8px 12px !important;
+    }
+
+.z_dark_button .elementor-button, .z_dark_button .button, #ptopBanner1 + section .elementor-button, #ptopBanner + section .elementor-button, .single-industry .uael-infobox-cta-link, .page-id-34401 .elementor-button, .parent-pageid-34401 .elementor-button, .gform_button{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+
+
+.caf-content-read-more a{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 12px 17px 12px 17px !important;
+}
+.single-solutions .elementor-button.uael-trigger {
+    background-color: #ffffff !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+.single-solutions .elementor-button.uael-trigger {
+    background-color: #ffffff !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+.single-solutions .elementor-button.uael-trigger .elementor-button-icon{
+    display:block!important;
+}
+.single-solutions .elementor-flip-box__image img {
+   
+    margin: auto !important;
+}
+.z_dark_button .elementor-button:hover, .z_dark_button .button:hover, .caf-content-read-more a:hover, #ptopBanner1 + section .elementor-button:hover, #ptopBanner + section .elementor-button:hover, .single-industry .uael-infobox-cta-link:hover, .page-id-34401 .elementor-button:hover, .parent-pageid-34401 .elementor-button:hover, .gform_button:hover{
+    background-color: #0035af !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0035af !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+.z_dark_button-longtext .elementor-button{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 15px 17px 15px !important;
+}
+.z_dark_button-longtext .elementor-button:hover{
+    background-color: #0035af !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0035af !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 15px 17px 15px !important;
+}
+.single-industry .uael-infobox-cta-link-style{
+    margin:25px 5px 25px 5px!important;
+}
+.single-industry .indu_box .uael-infobox-text {
+    height: fit-content;
+    min-height: 120px;
+    margin-bottom: 10px !important;
+}
+.single-videos .elementor-button, .single-videos .button {
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+
+.single-videos .elementor-button:hover, .single-videos .button:hover {
+    background-color: #0035af !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0035af !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+.single-solutions .elementor-button, .page-id-191504 .elementor-button, .page-id-182899 .elementor-button, .page-id-212256 .elementor-button, .page-id-184972 .elementor-button, .page-id-212402 .elementor-button, .page-id-212277 .elementor-button{
+    background-color: #0036B000;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af ;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+.single-solutions .elementor-button:hover, .page-id-191504 .elementor-button:hover, .page-id-182899 .elementor-button:hover, .page-id-212256 .elementor-button:hover, .page-id-184972 .elementor-button:hover, .page-id-212402 .elementor-button:hover, .page-id-212277 .elementor-button:hover {
+    background-color: #0035af !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0035af !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+.single-solutions .elementor-button-icon, .page-id-191504 .elementor-button-icon, .page-id-182899 .elementor-button-icon, .page-id-212256 .elementor-button-icon, .page-id-184972 .elementor-button-icon, .page-id-212402 .elementor-button-icon,.page-id-212277 .elementor-button-icon, .z_light_button .elementor-button-icon, .z_light_button .elementor-button-icon .z_dark_button .elementor-button-icon{
+    display:none;
+}
+.z_light_button .elementor-button, .z_light_button .button, .single-industry #ptopBanner1 .elementor-button, #ptopBanner .elementor-button, .elementor-element-c975bb6 .elementor-button, .elementor-element-c975bb6 .elementskit-btn, .single-customers .gform_button, #gform_submit_button_163{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #fff !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+
+.z_lightm_button .elementor-button{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #fff !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+.z_lightm_button .elementor-button:hover {
+    background-color: #fff !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #fff !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+.z_light_button .elementor-button:hover, .z_light_button .button:hover, .single-industry #ptopBanner1 .elementor-button:hover, #ptopBanner .elementor-button:hover, .elementor-element-c975bb6 .elementor-button:hover, .elementor-element-c975bb6 .elementskit-btn:hover, .single-customers .gform_button:hover, #gform_submit_button_163:hover {
+    background-color: #fff !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #fff !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+
+.z_light_button .elementor-button-icon, .z_dark_button .elementor-button-icon, .single-industry #ptopBanner1 .elementor-button .elementor-button-icon, #ptopBanner .elementor-button .elementor-button-icon, #ptopBanner1 + section .elementor-button .elementor-button-icon{
+    display:none!important;
+}
+.page-id-243100 #content{
+    margin-top: -20px;
+}
+
+/*Font Global Color */
+
+.z_dark_text,
+.z_dark_text * {
+    color: #2d2d2d !important;
+}
+
+.z_light_text,
+.z_light_text * {
+    color: #fff !important;
+}
+
+.z_blue_text,
+.z_blue_text * {
+    color: #0035af !important;
+}
+.inrv{
+    min-height:320px !important;
+}
+#hsec14 
+/* Home page spacing */
+#new_events .e-con-inner{
+    padding-top: 70px !important;
+    padding-bottom: 0px !important;
+}
+#hsec10{
+    padding-bottom: 10px !important;
+}
+/* Home page gravity form button */
+ #B_CTA_wrapper .gform_button{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #fff !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+#B_CTA_wrapper .gform_button:hover {
+    background-color: #fff !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #fff !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+.ekit-template-content-footer .gform_button{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+.ekit-template-content-footer .gform_button:hover {
+    background-color: #0035af !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0035af !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+#new_zycus_header .elementor-element-17c1756 .elementor-button .elementor-button-icon{
+    display:none !important;
+}
+#new_zycus_header .elementor-element-17c1756 .elementor-button{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+ #new_zycus_header .elementor-element-17c1756 .elementor-button:hover {
+    background-color: #0035af !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0035af !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 17px 25px 17px 25px !important;
+}
+
+.ekit-template-content-header .elementor-button{
+    background-color: #0036B000 !important;
+    background-image: none !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+     padding: 8px 15px 8px 15px !important;
+}
+.ekit-template-content-header .elementor-button:hover {
+    background-color: #0035af !important;
+    background-image: linear-gradient(180deg, #0035af 0%, #0035af 100%)!important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+   padding: 8px 15px 8px 15px !important;
+}
+.page-id-109670 .uc_more_btn {
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+
+.page-id-109670 .uc_more_btn:hover {
+    background-color: #0035af !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0035af !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+
+/** Post like and dislike css **/
+
+/** End post like and dislike button **/
+/* End Home page gravitu form. */
+
+@media screen and (max-width: 768px) {
+    
+.hrmn p {
+        font-size: 15px !important;
+    }
+#B_CTA_wrapper.elementor-element:before{
+    background-color: #020202;
+    --background-overlay: '';
+    opacity: 0.5 !important;
+}
+#B_CTA_form{
+    margin-top: 20px !important;
+     margin-bottom: 20px !important;
+}
+}
+@media (max-width: 767px) {
+   
+    
+    .z_lightm_button .elementor-button{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #fff !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 7px 10px 7px 10px !important;
+}
+.z_lightm_button .elementor-button:hover {
+    background-color: #fff !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #fff !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 7px 10px 7px 10px !important;
+}
+
+.smz_dark_button .elementor-button{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 6px 7px 6px 7px !important;
+    }
+.smz_dark_button .elementor-button:hover{
+    background-color: #0036B0 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 6px 7px 6px 17px !important;
+    }
+    .ast-search-box.full-screen .ast-search-wrapper
+ {
+    top: 28%!important;
+}
+    .elementor-element.section.e-con-full {
+    width: 96%;
+    padding-left: 5px;
+    padding-right: 5px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+    
+    .inrv
+ {
+    min-height: 252px !important;
+}
+     .entry-content #hrmn p
+ {
+        font-size: 16px !important;
+    }
+    
+.z_dark_button .elementor-button, .z_dark_button .button, #ptopBanner1 + section .elementor-button, #ptopBanner + section .elementor-button, .single-industry .uael-infobox-cta-link, .page-id-34401 .elementor-button, .parent-pageid-34401 .elementor-button, .gform_button {
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+
+.z_dark_button .elementor-button:hover, .z_dark_button .button:hover, .caf-content-read-more a:hover, #ptopBanner1 + section .elementor-button:hover, #ptopBanner1 + section .elementor-button:hover, .single-industry .uael-infobox-cta-link:hover, .page-id-34401 .elementor-button:hover, .parent-pageid-34401 .elementor-button:hover, .gform_button:hover{
+    background-color: #0035af !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0035af !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+
+ .z_dark_button-longtext .elementor-button{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+.z_dark_button-longtext .elementor-button:hover{
+    background-color: #0035af !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0035af !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+.caf-content-read-more a:hover{
+    background-color: #0035af !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0035af !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+
+.z_light_button .elementor-button, .z_light_button .button, #ptopBanner1 .elementor-button, #ptopBanner .elementor-button, .elementor-element-c975bb6 .elementor-button, .elementor-element-c975bb6 .elementskit-btn, .single-customers .gform_button{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #fff !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+
+.z_light_button .elementor-button:hover, .z_light_button .button:hover, #ptopBanner1 .elementor-button:hover, #ptopBanner .elementor-button:hover, .elementor-element-c975bb6 .elementor-button:hover, .elementor-element-c975bb6 .elementskit-btn:hover, .single-customers .gform_button:hover {
+    background-color: #fff !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #fff !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+
+.single-solutions .z_light_button .elementor-button, .single-solutions .z_light_button .button {
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #fff !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+
+.single-solutions .z_light_button .elementor-button:hover, .single-solutions .z_light_button .button:hover {
+    background-color: #fff !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #fff !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+/* #content .e-parent{*/
+/*padding-left: 10px;*/
+/*padding-right: 10px;*/
+/*}*/
+
+#leadring_brands{
+    padding-top:30px;
+}
+.page-id-191504 .breadcrumb_box, .page-id-182899 .breadcrumb_box, .page-id-212256 .breadcrumb_box, .page-id-184972 .breadcrumb_box , .page-id-212402 .breadcrumb_box, .page-id-212277 .breadcrumb_box{
+    padding-top:70px !important;
+}
+.page-id-191504 .hm-mainhero, .page-id-182899 .hm-mainhero, .page-id-212256 .hm-mainhero, .page-id-184972 .hm-mainhero, .page-id-212402 .hm-mainhero, .page-id-212277 .hm-mainhero{
+    margin-bottom: 40px !important;
+}
+.single-solutions .elementor-button, .page-id-191504 .elementor-button, .page-id-182899 .elementor-button, .page-id-212256 .elementor-button, .page-id-184972 .elementor-button, .page-id-212402 .elementor-button, .page-id-212277 .elementor-button{
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+.single-solutions .elementor-button:hover, .page-id-191504 .elementor-button:hover, .page-id-182899 .elementor-button:hover, .page-id-212256 .elementor-button:hover, .page-id-184972 .elementor-button:hover, .page-id-212402 .elementor-button:hover, .page-id-212277 .elementor-button:hover{
+    background-color: #0035af !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0035af !important;
+    border-radius: 50px 50px 50px 50px !important;
+     padding: 10px 15px 10px 15px !important;
+}
+.single-videos .elementor-button, .single-videos .button {
+    background-color: #0036B000 !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #0035af !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0036B0 !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+
+.single-videos .elementor-button:hover, .single-videos .button:hover {
+    background-color: #0035af !important;
+    font-family: "Inter", Sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1em !important;
+    color: #fff !important;
+    border-style: solid !important;
+    border-width: 2px 2px 2px 2px !important;
+    border-color: #0035af !important;
+    border-radius: 50px 50px 50px 50px !important;
+    padding: 10px 15px 10px 15px !important;
+}
+}
+.single-solutions .elementor-swiper-button, .page-id-191504 .elementor-swiper-button, .page-id-182899 .elementor-swiper-button, .page-id-212256 .elementor-swiper-button, .page-id-184972 .elementor-swiper-button, .page-id-212402 .elementor-swiper-button, .page-id-212277 .elementor-swiper-button{
+     display: none !important;
+}
+.elementor-element.section.e-con-full {
+    width: 96%;
+    padding-left: 0px;
+    padding-right: 0px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+    #leadring_brands .new_sec_title .elementor-widget-container, .elementor-element.section.fullwidth_container.e-con-full, .footer_section.elementor-element, div#new_zycus_header > .elementor-element.e-child, #rd_main_banner_content.elementor-element
+ {
+        width: 96%;
+        
+        margin-left: auto;
+        margin-right: auto;
+    }
+@media (max-width: 769px) and (min-width: 1008px) {
+    #content .e-parent{
+padding-left: 10px;
+padding-right: 10px;
+}
+}
+@media (max-width: 1200px) and (min-width: 768px) {
+     .page-id-243100 [class*="elementor-"] .elementor-widget-n-carousel.elementor-element :is(.swiper,.swiper-container)~.elementor-swiper-button-next {
+        left: 98% !important;
+    }
+    .page-id-243100 [class*="elementor-"] .elementor-widget-n-carousel.elementor-element :is(.swiper,.swiper-container)~.elementor-swiper-button-prev {
+        left: 1% !important;
+}
+}
+@media (max-width: 767px) and (min-width: 320px) {
+    .page-id-243100 [class*="elementor-"] .elementor-widget-n-carousel.elementor-element .swiper-pagination {
+        left: 0% !important;
+        top: 121% !important;
+        scale: 0.75 !important;
+    }
+    #new_nwesletter_form .gform_wrapper.gravity-theme .gform_footer input {
+        margin-bottom: 2px;
+        padding: 12px 16px !important;
+    }
+    .page-id-243100 [class*="elementor-"] .elementor-widget-n-carousel.elementor-element :is(.swiper,.swiper-container)~.elementor-swiper-button-prev {
+        left: calc(50% - 40px) !important;
+        top: 106% !important;
+        /* color: red !important; */
+    }
+    .page-id-243100 [class*="elementor-"] .elementor-widget-n-carousel.elementor-element :is(.swiper,.swiper-container)~.elementor-swiper-button-prev svg,  .page-id-243100 [class*="elementor-"] .elementor-widget-n-carousel.elementor-element :is(.swiper,.swiper-container)~.elementor-swiper-button-next svg{
+        fill:#0035af !important
+    }
+   .page-id-243100 [class*="elementor-"] .elementor-widget-n-carousel.elementor-element :is(.swiper,.swiper-container)~.elementor-swiper-button-next {
+        left: calc(50% - 8px) !important;
+        top: 106% !important;
+        /* color: red !important; */
+    }
+    .rvw .elementor-widget-n-carousel.elementor-element .swiper-button-prev {
+        left: calc(50% - 60px) !important;
+        top: 104% !important;
+    }
+}
+
+
+@media (min-width: 1600px) {
+    .elementor-element.section.e-con-full {
+    width: 96%;
+    padding-left: 60px;
+    padding-right: 60px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+    #hsec14 .elementor-243100 .elementor-element.elementor-element-21be0cd0 {
+        --width: 850px;
+        --gap: 38px 38px;
+        --row-gap: 38px;
+        --column-gap: 38px;
+    }
+.inrv{
+    min-height:280px !important;
+}
+}
+
+@media (max-width: 1599px) and (min-width: 1280px) {
+     #hsec14 #B_CTA_form
+ {
+        --width:700px;
+    }
+}
+
+@media (max-width: 1279px) and (min-width: 1080px) {
+    .elementor-element.section.e-con-full {
+        width: 96%;
+       
+        padding-left: 0;
+        padding-right: 0;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    #leadring_brands .new_sec_title .elementor-widget-container, .elementor-element.section.fullwidth_container.e-con-full, .footer_section.elementor-element, div#new_zycus_header > .elementor-element.e-child, #rd_main_banner_content.elementor-element
+ {
+        width: 96%;
+        
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 1599px) and (min-width: 1280px) {
+   .page-id-200280 .zycus_new_benifits_tabs .elementor-widget-n-tabs .e-n-tabs-heading {
+        width: fit-content !important;
+        border-radius: 50px !important;
+        margin-left: 0px !important;
+        background: #fff !important;
+        padding: 13px 16px !important;
+        box-shadow: 0 0 14px 0 #00000014;
+    }
+}
